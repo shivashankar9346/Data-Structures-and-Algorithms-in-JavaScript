@@ -1,7 +1,22 @@
-function GenerateParanthesis(){
+function GenerateParanthesis(n){
     let result = [];
 
     function backtrack(current, open, close){
+
+        if( open === n && close === n ){
+        result.push(current);
+        return;
+    }
+
+    if(open < n){
+        
+        backtrack(current + "(", open + 1, close)
+    }
+
+    if(close < open){
+        
+        backtrack(current + ")", open , close+1)
+    }
 
     }
 
@@ -9,3 +24,4 @@ function GenerateParanthesis(){
 
     return result
 }
+console.log(GenerateParanthesis(3));
